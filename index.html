@@ -314,6 +314,7 @@
 
     <div class="nav-section">Parte 2 · Antes de llamar</div>
     <a href="#speed-lead" class="nav-link">Speed-to-lead</a>
+    <a href="#primer-whatsapp" class="nav-link">Regla clave · Primer WhatsApp</a>
     <a href="#cadencia" class="nav-link">Cadencia 8 toques</a>
     <a href="#tareas-kommo" class="nav-link">Tareas en Kommo</a>
     <a href="#ventanas" class="nav-link">Ventanas horarias</a>
@@ -644,16 +645,38 @@
 
   <section id="speed-lead">
     <h3 class="section-title">Speed-to-lead: la regla de los 5 minutos</h3>
-    <p>La tasa de conversión de un lead contactado en menos de 5 minutos es <strong>21x mayor</strong> que la del mismo lead contactado a las 24 horas. No es teoría, es lo que muestra cualquier dato de venta consultiva en bienes durables.</p>
+    <p>El lead de pauta se enfría en minutos. En el estudio de Harvard Business Review, contactar dentro de la primera hora dio casi <strong>7 veces más chances</strong> de calificar al lead que esperar una hora más, y más de <strong>60 veces más</strong> que esperar un día. Un mensaje corto y rápido le gana a uno perfecto y tarde.</p>
 
     <div class="highlight-box">
       <p class="m-0"><strong>Regla operativa:</strong> todo lead que entra entre 8:00 y 22:00 debe ser contactado en menos de 15 minutos. Si no podés llamar, mandá un WhatsApp humanizado en menos de 5 minutos avisando que llamás más tarde. Eso ya activa la relación.</p>
     </div>
 
-    <h4 class="subsection-title">El mensaje puente para los primeros 5 minutos</h4>
+  </section>
+
+  <section id="primer-whatsapp">
+    <h3 class="section-title">Regla clave · El primer WhatsApp</h3>
+    <div class="highlight-box">
+      <p class="m-0"><strong>Regla maestra de las aperturas por WhatsApp:</strong> el primer mensaje entra entero en la vista previa (unos 120 caracteres) y lleva <strong>una sola pregunta fácil</strong>. La información, los números y el pedido de llamada van recién en el segundo mensaje, cuando ya contestó.</p>
+    </div>
+
+    <p><strong>Por qué.</strong> En el celular, a partir de unos 134 caracteres WhatsApp corta el texto y aparece "Leer más". Un mensaje que hay que expandir se lee como envío masivo; uno que entra entero se lee como de una persona. En una prueba A/B con más de 8.000 conversaciones del mismo remitente, el mensaje de 121 caracteres tuvo 62% de respuesta y el de 195, 49%. El primer mensaje no tiene que explicar NOOK: tiene que conseguir la respuesta.</p>
+
     <div class="script-box">
-      <span class="label">Mensaje WhatsApp inicial</span>
-      Hola [Nombre], te habla [tu nombre] de NOOK San Isidro. Vi tu consulta y te quiero llamar para charlar 10 minutos. ¿Te queda bien ahora o preferís que te llame a las [hora concreta]?
+      <span class="label">Mensaje 1 · lead de pauta (121 caracteres)</span>
+      Hola [Nombre], soy Enmanuel de Aureo. ¿Lo de Nook (pozo en San Isidro) lo mirás para vivir, para un hijo o para invertir?
+    </div>
+
+    <div class="script-box">
+      <span class="label">Mensaje 2 · cuando contesta (texto de 2-3 oraciones o audio de ~30 s)</span>
+      [Dato de NOOK que resuelve lo que te dijo: entrega 2029, se entra con un anticipo y el resto en cuotas durante la obra.] La cuota cambia bastante según el anticipo. ¿Te parece mal si te llamo 10 minutos y te armo los números a medida? ¿Hoy a las [hora] o mañana a las [hora]?
+    </div>
+
+    <div class="tip-box">
+      <strong>Cómo se lee:</strong> el nombre del proyecto va en el primer mensaje porque el lead de pauta está viendo varios y no se acuerda de cuál le hablan. La pregunta vivir / hijo / invertir se contesta con una palabra y te dice qué dolor tocar en la llamada (retiro, padres, inversor). Se sigue dando antes de preguntar, pero el "dar" va en el segundo mensaje, cuando ya mostró interés. El WhatsApp no vende: consigue la llamada.
+    </div>
+
+    <div class="warn-box">
+      <strong>Lo que no va en el primer mensaje:</strong> párrafos de presentación, precios o cuotas, links, dos preguntas, "¿cuándo podés?" (abierta). Si entra fuera de horario, se puede sumar al principio "Perdón la hora, vi que recién completaste el formulario", sin pasar de dos líneas.
     </div>
   </section>
 
@@ -1915,6 +1938,7 @@ Hola {{1}}, después de lo que charlamos, NOOK San Isidro con entrega en marzo 2
         <tr><td>Noviembre 2026</td><td><strong>v2.11</strong></td><td>Modo llamada (llamada.html): el guion paso a paso y ramificado (pauta, base fría, recontacto; vivir o inversión; califica o no; pedido), objeciones a un toque con vuelta al paso donde estabas, datos del lead siempre visibles arriba y nota para Kommo lista para copiar</td></tr>
         <tr><td>Noviembre 2026</td><td><strong>v2.12</strong></td><td>Llamada real con inversor que no sabe si alquilar o vender: tercera rama "no lo sé todavía" (renta o capital, y el "no sé" como motivo de la reunión), respuesta directa a "¿precio final?" con rango cerrado de dos números (120 o 150). En el modo llamada: rama nueva, objeción "pregunta el precio" y presupuesto máximo, que va al campo Rango de Inversión de Kommo</td></tr>
         <tr><td>Noviembre 2026</td><td><strong>v2.13</strong></td><td>Llamadas del 24/11: "las dos cosas" (vivir e invertir), no cotizar sin anticipo y cuota, "prefiero terminado". Después: si ya dio un horario se toma y se corta; "lo tengo que hablar con mi esposo" se trabaja sumando al decisor a la reunión ya fijada; "estamos viendo un crédito hipotecario"; con quien alquila, la cuota se ancla en el alquiler.</td></tr>
+        <tr><td>Diciembre 2026</td><td><strong>v2.14</strong></td><td>Regla clave del primer WhatsApp (Parte 2): mensaje de unos 120 caracteres que entra en la vista previa, una sola pregunta (vivir / hijo / invertir) y la info con el pedido de llamada y dos horarios en el segundo mensaje. Reemplaza al mensaje puente. Speed-to-lead con los datos corregidos del estudio de HBR</td></tr>
       </tbody>
     </table>
   </section>
