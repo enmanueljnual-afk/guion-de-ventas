@@ -117,7 +117,13 @@
 const N = {
   inicio: { et: 'Antes de marcar', t: '¿Qué tipo de llamada es?', kommo: true,
     tip: 'Kommo y el cotizador abiertos. Completá arriba el anticipo y la cuota mínimos del cotizador (quedan guardados). Voz cálida, tono que baja.',
-    o: [['Lead de pauta', 'p1', 'Dejó sus datos por un anuncio'], ['Base fría', 'f1', 'Lista sin datos'], ['Recontacto ya calificado', 'r1', 'Ya tenés anticipo y cuota']] },
+    o: [['Lead de pauta', 'p1', 'Dejó sus datos por un anuncio'], ['Base fría', 'f1', 'Lista sin datos'], ['Recontacto ya calificado', 'r1', 'Ya tenés anticipo y cuota'], ['No atendió', 'noat', 'WhatsApp corto en el momento']] },
+
+  noat: { et: 'Si no atiende', t: 'WhatsApp en el momento',
+    s: [['Mensaje 1 · entra en la vista previa (~120 caracteres)', 'Hola {nombre}, soy Enmanuel de Aureo, te llamé por Nook. ¿Lo mirás para vivir, para un hijo o para invertir?'],
+        ['Mensaje 2 · cuando contesta (2-3 oraciones o audio de 30 s)', '[El dato de NOOK que resuelve lo que te dijo.] La cuota cambia bastante según el anticipo. ¿Te llamo 10 minutos hoy a las [hora] o mañana a las [hora]?']],
+    tip: 'Regla clave del primer WhatsApp: un mensaje corto con una sola pregunta. Pasado unos 134 caracteres aparece "Leer más" y se lee como envío masivo. Info, link y pedido de llamada van recién cuando contesta.',
+    o: [['Registrar', 'fin', '', { resultado: 'No atendió: WhatsApp enviado' }]] },
 
   p1: { et: 'Apertura', t: 'Quién sos',
     s: [['1 · Sin preguntar si es buen momento', '☺Hola, ¿{nombre}?⏸ Soy [tu nombre], de Áureo.⏸ Dejaste tus datos por NOOK, el edificio que estamos construyendo sobre Centenario, en San Isidro. ~Te robo 30 segundos~ y, si no te sirve, cortamos.↘']],
@@ -276,7 +282,7 @@ const N = {
   o_ocupado: { et: 'Objeción', t: '"Estoy ocupado" / "mal momento"', obj: true,
     s: [['Si no te dio horario', '☺Me imaginaba,↘ te lo hago en una línea:⏸ se entra con ~un anticipo desde USD {anticipoMin}~ y el resto en cuotas durante la obra, con entrega en 2029.↘⏸ ¿Te llamo mañana a las 11 o preferís que te lo mande por WhatsApp a este número?{S}']],
     tip: 'No preguntes "¿cuándo te queda cómodo?". Anotá qué eligió: a los 20 casos sabés si el "ocupado" es real. Llamada 24/11 (28 s): dijo "estoy en el trabajo, después de las 17, por favor" y se insistió con los 30 segundos; cortó. Si ya te dio un horario, el sí ya lo tenés: tomalo y cortá.',
-    o: [['Ya te dio un horario', 'o_horario', 'Tomalo y cortá'], ['Eligió hora', 'fin', '', { resultado: 'Ocupado: eligió llamada' }], ['Eligió WhatsApp', 'fin', 'Mandá número + nooksanisidro.com + "¿vivir o invertir?"', { resultado: 'Ocupado: eligió WhatsApp' }]] },
+    o: [['Ya te dio un horario', 'o_horario', 'Tomalo y cortá'], ['Eligió hora', 'fin', '', { resultado: 'Ocupado: eligió llamada' }], ['Eligió WhatsApp', 'fin', 'Mensaje corto con una sola pregunta (vivir / hijo / invertir); el link y los números, cuando contesta', { resultado: 'Ocupado: eligió WhatsApp' }]] },
   o_horario: { et: 'Objeción', t: 'Está ocupado y ya te dio un horario', obj: true,
     s: [['Aceptar y cortar', '☺Dale, te llamo hoy a las [hora que dijo].↘ Gracias, {nombre}.']],
     tip: 'Llamada 24/11 (28 s): "estoy ocupada, después de las 17, por favor" → se insistió con "te robo 30 segundos" y cortó con "estoy en audiencia". No le vendas a quien ya te dio la hora: tarea en Kommo con ese horario y cumplís.',
@@ -315,7 +321,7 @@ const N = {
     o: [['Dio los dos números', 'dec'], ['No los quiere dar', 'o_escrito']] },
   o_info: { et: 'Objeción', t: '"Mandame info" / "por WhatsApp"', obj: true,
     s: [['', 'Te la mando. Para mandarte lo que sirve y no llenarte de PDFs:⏸ ¿qué querés resolver, dejar de alquilar o que esos ahorros rindan?{S}'], ['Después de una implicación', 'Eso se entiende mucho mejor con tus números delante.⏸ ¿Te lo muestro mañana a las 11 o a las 18?{S}']],
-    tip: 'La info sale igual, en el momento (nooksanisidro.com). Tarea a 24-48 h: "¿Qué te llamó la atención?"' },
+    tip: 'La info sale igual, en dos mensajes: primero uno corto con una sola pregunta; cuando contesta, nooksanisidro.com y el dato que le sirve. Tarea a 24-48 h: "¿Qué te llamó la atención?"' },
   o_pensar: { et: 'Objeción', t: '"Lo tengo que pensar"', obj: true,
     s: [['Etiqueta + silencio', 'Parece que hay algo que todavía no te termina de cerrar.↘{S} ¿Qué es lo que más te hace ruido: el proyecto, la zona, la forma de pago u otra cosa?{S}'], ['Si no suelta nada', 'Me dijiste que {dolor}. Si esto queda sin resolver unos meses más, ¿qué cambia para vos?{S}']] },
   o_caro: { et: 'Objeción', t: '"Es caro"', obj: true,
